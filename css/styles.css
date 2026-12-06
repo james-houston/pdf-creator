@@ -1,0 +1,645 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1c1f24;
+  --muted: #5d6470;
+  --border: #d9dde3;
+  --primary: #1f5eff;
+  --primary-press: #1748c7;
+  --danger: #c62828;
+  --radius: 12px;
+  --tap: 44px;
+  --column: 640px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100dvh;
+}
+
+body.editor-open {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---- Buttons ---------------------------------------------------------- */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:not(:disabled):active {
+  background: var(--primary-press);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:not(:disabled):active {
+  background: #eceef1;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger-outline {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+}
+
+.btn-link {
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.btn-ghost {
+  background: none;
+  color: #fff;
+}
+
+.btn-ghost:not(:disabled):active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-danger-text {
+  color: #ff8a80;
+}
+
+.btn-large {
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 1.05rem;
+}
+
+/* ---- Top bar ---------------------------------------------------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding-top: var(--safe-top);
+}
+
+.topbar-inner {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.topbar-main .btn {
+  flex: 1;
+}
+
+.topbar-reorder {
+  display: none;
+}
+
+.topbar-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+body.reordering .topbar-main {
+  display: none;
+}
+
+body.reordering .topbar-reorder {
+  display: flex;
+}
+
+body.reordering .topbar-reorder .btn {
+  min-width: 96px;
+}
+
+/* ---- Content ---------------------------------------------------------- */
+.content {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 12px 12px calc(32px + var(--safe-bottom));
+}
+
+.empty-state {
+  min-height: 60dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.empty-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.empty-text {
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 34ch;
+}
+
+/* ---- Header card ------------------------------------------------------ */
+.header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.header-card-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.header-card img {
+  width: 100%;
+  max-height: 140px;
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.header-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.header-card-actions .btn {
+  flex: 1;
+}
+
+body.reordering .header-card {
+  display: none;
+}
+
+/* ---- Image list ------------------------------------------------------- */
+.image-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card-media {
+  background: #e9ebee;
+  display: flex;
+  justify-content: center;
+}
+
+.card-media img {
+  max-height: 70dvh;
+  object-fit: contain;
+}
+
+.card.loading .card-media {
+  min-height: 200px;
+  background: linear-gradient(90deg, #e9ebee 0%, #f3f4f6 50%, #e9ebee 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.card-caption {
+  margin: 0;
+  padding: 10px 14px 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.05rem;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.card-actions .btn {
+  padding: 4px 6px;
+  font-size: 0.9rem;
+  line-height: 1.15;
+}
+
+.card-reorder {
+  display: none;
+}
+
+/* Compact rows in reorder mode so more photos fit on screen. */
+body.reordering .image-list {
+  gap: 10px;
+}
+
+body.reordering .card {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: center;
+}
+
+body.reordering .card-media {
+  height: 88px;
+  align-items: center;
+}
+
+body.reordering .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.reordering .card-caption,
+body.reordering .card-actions {
+  display: none;
+}
+
+body.reordering .card-reorder {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.card-pos {
+  margin-right: auto;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding-left: 4px;
+}
+
+.arrow-btn {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  font-size: 1.6rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12px;
+}
+
+.arrow-btn:not(:disabled):active {
+  background: var(--primary-press);
+}
+
+.list-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.list-footer .btn-large {
+  width: 100%;
+}
+
+body.reordering .list-footer {
+  display: none;
+}
+
+/* ---- Editor ----------------------------------------------------------- */
+.editor {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  padding-top: calc(8px + var(--safe-top));
+}
+
+.editor-tools {
+  padding-top: 8px;
+  padding-bottom: calc(8px + var(--safe-bottom));
+  justify-content: space-around;
+}
+
+.editor-title {
+  font-weight: 600;
+}
+
+.editor-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Not clipped, so corner handles stay fully tappable at the image edges.
+   The stage clips the dimming shadow instead. */
+.editor-frame {
+  position: relative;
+  touch-action: none;
+}
+
+.editor-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crop-box {
+  position: absolute;
+  border: 2px solid #fff;
+  /* Grey out everything outside the crop. */
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
+  cursor: move;
+  touch-action: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35));
+  background-size: 1px 100%, 1px 100%, 100% 1px, 100% 1px;
+  background-position: 33.333% 0, 66.666% 0, 0 33.333%, 0 66.666%;
+  background-repeat: no-repeat;
+}
+
+/* Large invisible touch area with a visible corner bracket inside. */
+.crop-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  touch-action: none;
+}
+
+.crop-handle::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid #fff;
+}
+
+.crop-handle[data-handle="nw"] { left: -22px; top: -22px; cursor: nwse-resize; }
+.crop-handle[data-handle="ne"] { right: -22px; top: -22px; cursor: nesw-resize; }
+.crop-handle[data-handle="sw"] { left: -22px; bottom: -22px; cursor: nesw-resize; }
+.crop-handle[data-handle="se"] { right: -22px; bottom: -22px; cursor: nwse-resize; }
+
+.crop-handle[data-handle="nw"]::after { left: 18px; top: 18px; border-left-width: 5px; border-top-width: 5px; }
+.crop-handle[data-handle="ne"]::after { right: 18px; top: 18px; border-right-width: 5px; border-top-width: 5px; }
+.crop-handle[data-handle="sw"]::after { left: 18px; bottom: 18px; border-left-width: 5px; border-bottom-width: 5px; }
+.crop-handle[data-handle="se"]::after { right: 18px; bottom: 18px; border-right-width: 5px; border-bottom-width: 5px; }
+
+/* ---- Sheets (dialogs) ------------------------------------------------- */
+.sheet {
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.sheet-body {
+  padding: 20px 16px calc(16px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.sheet-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sheet textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.1rem; /* 16px or more stops iOS from zooming in */
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.sheet textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-actions .btn {
+  flex: 1;
+}
+
+.sheet-actions-stack {
+  flex-direction: column;
+}
+
+/* ---- Busy overlay & toast --------------------------------------------- */
+.busy {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.busy-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 220px;
+  text-align: center;
+}
+
+.busy-box p {
+  margin: 0;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #dfe3ea;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 200;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: #23272e;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- Larger screens --------------------------------------------------- */
+@media (min-width: 700px) {
+  .content {
+    padding-top: 24px;
+  }
+
+  .topbar-main .btn {
+    flex: 0 0 auto;
+    min-width: 160px;
+  }
+
+  .card-actions .btn {
+    font-size: 0.95rem;
+  }
+
+  .card-media img {
+    max-height: 480px;
+  }
+
+  /* Centered dialog instead of a bottom sheet. */
+  .sheet {
+    width: min(480px, calc(100% - 48px));
+    margin: auto;
+    border-radius: 16px;
+  }
+
+  .sheet-body {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .card.loading .card-media {
+    animation: none;
+  }
+}

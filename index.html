@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>PDF Creator</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/jspdf.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner topbar-main">
+      <button type="button" id="header-btn" class="btn btn-secondary">Add header</button>
+      <button type="button" id="generate-btn" class="btn btn-primary" disabled>Generate PDF</button>
+    </div>
+    <div class="topbar-inner topbar-reorder">
+      <span class="topbar-hint">Use the arrows to move photos</span>
+      <button type="button" id="reorder-done" class="btn btn-primary">Done</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section id="header-section" class="header-card" hidden>
+      <div class="header-card-label">Page header</div>
+      <img id="header-preview" alt="Header image">
+      <div class="header-card-actions">
+        <button type="button" id="header-change" class="btn btn-secondary">Change header</button>
+        <button type="button" id="header-remove" class="btn btn-danger-outline">Remove header</button>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <p class="empty-title">Create a PDF from your photos</p>
+      <p class="empty-text">Pick as many photos as you like. You can reorder, crop and caption them before making the PDF.</p>
+      <button type="button" id="upload-btn" class="btn btn-primary btn-large">Upload images</button>
+    </section>
+
+    <ol id="image-list" class="image-list"></ol>
+
+    <div id="list-footer" class="list-footer" hidden>
+      <button type="button" id="add-more-btn" class="btn btn-secondary btn-large">Add more images</button>
+      <button type="button" id="start-over-btn" class="btn btn-link">Start over</button>
+    </div>
+  </main>
+
+  <input type="file" id="images-input" accept="image/*" multiple hidden>
+  <input type="file" id="header-input" accept="image/*" hidden>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-media"><img alt=""></div>
+      <p class="card-caption" hidden></p>
+      <div class="card-actions">
+        <button type="button" class="btn btn-secondary" data-action="caption">Add caption</button>
+        <button type="button" class="btn btn-secondary" data-action="order">Change order</button>
+        <button type="button" class="btn btn-secondary" data-action="edit">Edit photo</button>
+      </div>
+      <div class="card-reorder">
+        <span class="card-pos"></span>
+        <button type="button" class="btn arrow-btn" data-action="up" aria-label="Move up">&#9650;</button>
+        <button type="button" class="btn arrow-btn" data-action="down" aria-label="Move down">&#9660;</button>
+      </div>
+    </li>
+  </template>
+
+  <!-- Photo editor -->
+  <div id="editor" class="editor" hidden>
+    <div class="editor-bar">
+      <button type="button" id="editor-cancel" class="btn btn-ghost">Cancel</button>
+      <span class="editor-title">Edit photo</span>
+      <button type="button" id="editor-done" class="btn btn-primary">Done</button>
+    </div>
+    <div id="editor-stage" class="editor-stage">
+      <div id="editor-frame" class="editor-frame">
+        <div id="crop-box" class="crop-box">
+          <span class="crop-handle" data-handle="nw"></span>
+          <span class="crop-handle" data-handle="ne"></span>
+          <span class="crop-handle" data-handle="sw"></span>
+          <span class="crop-handle" data-handle="se"></span>
+        </div>
+      </div>
+    </div>
+    <div class="editor-bar editor-tools">
+      <button type="button" id="editor-rotate" class="btn btn-ghost">Rotate</button>
+      <button type="button" id="editor-reset" class="btn btn-ghost">Reset crop</button>
+      <button type="button" id="editor-remove" class="btn btn-ghost btn-danger-text">Remove photo</button>
+    </div>
+  </div>
+
+  <!-- Caption sheet -->
+  <dialog id="caption-dialog" class="sheet">
+    <form method="dialog" class="sheet-body">
+      <label for="caption-input" class="sheet-title" id="caption-title">Add caption</label>
+      <textarea id="caption-input" rows="4" placeholder="Write a caption (optional)"></textarea>
+      <div class="sheet-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" value="save" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm sheet -->
+  <dialog id="confirm-dialog" class="sheet">
+    <form method="dialog" class="sheet-body">
+      <p id="confirm-message" class="sheet-title"></p>
+      <div class="sheet-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" value="ok" id="confirm-ok" class="btn btn-danger">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PDF ready sheet -->
+  <dialog id="result-dialog" class="sheet">
+    <form method="dialog" class="sheet-body">
+      <p class="sheet-title">Your PDF is ready</p>
+      <p class="sheet-text">Your photos and edits are kept, so you can change anything and generate again.</p>
+      <div class="sheet-actions sheet-actions-stack">
+        <button type="button" id="result-share" class="btn btn-primary" hidden>Share or save</button>
+        <a id="result-download" class="btn btn-primary" download>Download PDF</a>
+        <button type="submit" value="close" class="btn btn-secondary">Back to editing</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="busy" class="busy" hidden>
+    <div class="busy-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="busy-text">Working...</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
